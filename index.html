@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal Sourcing Report — Pátria High Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D1117;
+    --ink-2: #1C2333;
+    --ink-3: #2D3748;
+    --muted: #6B7A99;
+    --muted-2: #9BACC8;
+    --border: #E2E8F0;
+    --bg: #F7F9FC;
+    --white: #FFFFFF;
+    --accent: #1B3FAB;
+    --accent-2: #2952D9;
+    --green: #0D7A55;
+    --green-bg: #E6F4EE;
+    --amber: #92520D;
+    --amber-bg: #FEF3E2;
+    --red: #9B1C1C;
+    --red-bg: #FEE2E2;
+    --blue: #1B3FAB;
+    --blue-bg: #EEF2FF;
+    --gray: #374151;
+    --gray-bg: #F3F4F6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 40px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .report-header-left {}
+
+  .report-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .report-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .report-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .report-meta {
+    text-align: right;
+  }
+
+  .report-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .patria-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 9px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* SECTION HEADERS */
+  .section {
+    margin-bottom: 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  /* KPI CARDS */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .kpi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 8px 8px 0 0;
+  }
+
+  .kpi-card.green::before { background: var(--green); }
+  .kpi-card.amber::before { background: #D97706; }
+  .kpi-card.red::before { background: #DC2626; }
+  .kpi-card.gray::before { background: #6B7280; }
+
+  .kpi-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .kpi-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .kpi-sub {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .kpi-delta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .delta-up { color: var(--green); }
+  .delta-down { color: var(--red); }
+
+  /* DUAL GRID */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  /* BAR CHARTS */
+  .bar-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bar-label {
+    width: 110px;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--bg);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  .bar-fill.green { background: var(--green); }
+  .bar-fill.amber { background: #D97706; }
+  .bar-fill.red { background: #DC2626; }
+  .bar-fill.gray { background: #9CA3AF; }
+  .bar-fill.blue-2 { background: #3B82F6; }
+  .bar-fill.purple { background: #7C3AED; }
+  .bar-fill.teal { background: #0D9488; }
+  .bar-fill.orange { background: #EA580C; }
+  .bar-fill.pink { background: #DB2777; }
+
+  .bar-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink);
+    width: 18px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* PIPELINE FUNNEL */
+  .funnel-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .funnel-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: var(--bg);
+  }
+
+  .funnel-stage {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    width: 130px;
+    flex-shrink: 0;
+  }
+
+  .funnel-bar-track {
+    flex: 1;
+    height: 8px;
+    background: #E5E7EB;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .funnel-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  }
+
+  .funnel-n {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink);
+    width: 22px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* DEALS TABLE */
+  .deals-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .deals-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 0 10px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .deals-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--bg);
+    vertical-align: middle;
+    color: var(--ink-3);
+  }
+
+  .deals-table tr:last-child td { border-bottom: none; }
+  .deals-table tr:hover td { background: var(--bg); }
+
+  .deal-name {
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 12px;
+  }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  .badge-active    { background: var(--green-bg); color: var(--green); }
+  .badge-crm       { background: var(--gray-bg);  color: var(--gray); }
+  .badge-dead      { background: var(--red-bg);   color: var(--red); }
+  .badge-screening { background: var(--blue-bg);  color: var(--blue); }
+
+  .badge-received  { background: #EEF2FF; color: #3730A3; }
+  .badge-onepager  { background: #FEF3E2; color: #92520D; }
+  .badge-ic        { background: #E6F4EE; color: #0D7A55; }
+  .badge-dd        { background: #F0FDF4; color: #166534; }
+
+  .badge-prop  { background: #EFF6FF; color: #1D4ED8; }
+  .badge-ib    { background: #FDF4FF; color: #7E22CE; }
+
+  .badge-sector {
+    background: var(--bg);
+    color: var(--ink-3);
+    border: 1px solid var(--border);
+  }
+
+  /* DIVIDER */
+  .report-divider {
+    border: none;
+    border-top: 1.5px dashed var(--border);
+    margin: 28px 0;
+  }
+
+  /* WEEKLY HIGHLIGHTS */
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .highlight-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .highlight-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .highlight-company {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .highlight-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  .report-footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted-2);
+    letter-spacing: 0.5px;
+  }
+
+  .page-marker {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted-2);
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ──────────────────────────────────────────── -->
+<header class="report-header">
+  <div class="report-header-left">
+    <div class="report-eyebrow">Deal Sourcing · Weekly Report</div>
+    <h1 class="report-title">Pipeline <em>Overview</em></h1>
+  </div>
+  <div class="report-meta">
+    <div class="report-date">Week of May 19 – 26, 2026</div>
+    <div class="patria-badge">PÁTRIA HG</div>
+  </div>
+</header>
+
+
+<!-- ─── SECTION 1: MONTHLY OVERVIEW (last 30 days) ─────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-label">Monthly · Last 30 Days</span>
+    <div class="section-line"></div>
+    <span class="section-label">Apr 26 – May 26</span>
+  </div>
+
+  <!-- KPI strip -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">New Deals</div>
+      <div class="kpi-value">22</div>
+      <div class="kpi-sub">companies logged</div>
+      <div class="kpi-delta delta-up">↑ vs prior month</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Active</div>
+      <div class="kpi-value">16</div>
+      <div class="kpi-sub">under evaluation</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">CRM / Hold</div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-sub">monitor & revisit</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Dropped</div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-sub">passed / dead</div>
+    </div>
+    <div class="kpi-card gray">
+      <div class="kpi-label">Advanced</div>
+      <div class="kpi-value">2</div>
+      <div class="kpi-sub">IC / DD stage</div>
+    </div>
+  </div>
+
+  <!-- Charts row -->
+  <div class="dual-grid">
+
+    <!-- Source Type -->
+    <div class="card">
+      <div class="card-title">Source Type</div>
+      <div class="bar-list">
+        <div class="bar-row">
+          <span class="bar-label">Proprietary</span>
+          <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+          <span class="bar-count">19</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">IB / Advisor</span>
+          <div class="bar-track"><div class="bar-fill amber" style="width:14%"></div></div>
+          <span class="bar-count">3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status breakdown -->
+    <div class="card">
+      <div class="card-title">Status Breakdown</div>
+      <div class="bar-list">
+        <div class="bar-row">
+          <span class="bar-label">Active</span>
+          <div class="bar-track"><div class="bar-fill green" style="width:73%"></div></div>
+          <span class="bar-count">16</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">CRM</span>
+          <div class="bar-track"><div class="bar-fill gray" style="width:14%"></div></div>
+          <span class="bar-count">3</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Dead</span>
+          <div class="bar-track"><div class="bar-fill red" style="width:14%"></div></div>
+          <span class="bar-count">3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sector mix -->
+    <div class="card">
+      <div class="card-title">Sector Mix</div>
+      <div class="bar-list">
+        <div class="bar-row">
+          <span class="bar-label">Financial Services</span>
+          <div class="bar-track"><div class="bar-fill" style="width:27%"></div></div>
+          <span class="bar-count">6</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Software / AI</span>
+          <div class="bar-track"><div class="bar-fill blue-2" style="width:18%"></div></div>
+          <span class="bar-count">4</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">HR Solutions</span>
+          <div class="bar-track"><div class="bar-fill teal" style="width:9%"></div></div>
+          <span class="bar-count">2</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Marketplace</span>
+          <div class="bar-track"><div class="bar-fill purple" style="width:9%"></div></div>
+          <span class="bar-count">2</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Other</span>
+          <div class="bar-track"><div class="bar-fill gray" style="width:37%"></div></div>
+          <span class="bar-count">8</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pipeline Stage -->
+    <div class="card">
+      <div class="card-title">Pipeline Stage</div>
+      <div class="funnel-list">
+        <div class="funnel-row">
+          <span class="funnel-stage">1. Received</span>
+          <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:90%"></div></div>
+          <span class="funnel-n">20</span>
+        </div>
+        <div class="funnel-row">
+          <span class="funnel-stage">2. One Pager</span>
+          <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:0%"></div></div>
+          <span class="funnel-n">0</span>
+        </div>
+        <div class="funnel-row">
+          <span class="funnel-stage">3. IC Discussion</span>
+          <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:5%"></div></div>
+          <span class="funnel-n">1</span>
+        </div>
+        <div class="funnel-row">
+          <span class="funnel-stage">4. Due Diligence</span>
+          <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:5%"></div></div>
+          <span class="funnel-n">1</span>
+        </div>
+        <div class="funnel-row">
+          <span class="funnel-stage">0. Dead</span>
+          <div class="funnel-bar-track"><div class="funnel-bar-fill" style="background:#DC2626;width:14%"></div></div>
+          <span class="funnel-n">3</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="report-divider">
+
+<!-- ─── SECTION 2: WEEKLY VIEW ──────────────────────────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-label">Weekly · May 19 – 26</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Weekly KPIs -->
+  <div class="kpi-grid" style="grid-template-columns: repeat(4,1fr); margin-bottom:18px;">
+    <div class="kpi-card">
+      <div class="kpi-label">New This Week</div>
+      <div class="kpi-value">6</div>
+      <div class="kpi-sub">deals logged</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Meetings Held</div>
+      <div class="kpi-value">5</div>
+      <div class="kpi-sub">first & follow-up</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Pending Action</div>
+      <div class="kpi-value">4</div>
+      <div class="kpi-sub">awaiting materials</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Advanced Stage</div>
+      <div class="kpi-value">1</div>
+      <div class="kpi-sub">Caveo — IC/DD</div>
+    </div>
+  </div>
+
+  <!-- Weekly deal table -->
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="deals-table">
+      <thead>
+        <tr>
+          <th style="padding-left:16px;">Company</th>
+          <th>Sector</th>
+          <th>Stage</th>
+          <th>Round</th>
+          <th>Source</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding-left:16px;"><span class="deal-name">Caveo</span></td>
+          <td><span class="badge badge-sector">Financial Services</span></td>
+          <td><span class="badge badge-ic">IC / DD</span></td>
+          <td>Seed · USD 3M</td>
+          <td><span class="badge badge-prop">Prop.</span></td>
+          <td><span class="badge badge-active">Active</span></td>
+        </tr>
+        <tr>
+          <td style="padding-left:16px;"><span class="deal-name">Neofin</span></td>
+          <td><span class="badge badge-sector">Financial Services</span></td>
+          <td><span class="badge badge-received">Received</span></td>
+          <td>Seed · TBD</td>
+          <td><span class="badge badge-prop">Prop.</span></td>
+          <td><span class="badge badge-active">Active</span></td>
+        </tr>
+        <tr>
+          <td style="padding-left:16px;"><span class="deal-name">Cashea</span></td>
+          <td><span class="badge badge-sector">Banking</span></td>
+          <td><span class="badge badge-received">Received</span></td>
+          <td>Series A · TBD</td>
+          <td><span class="badge badge-prop">Prop.</span></td>
+          <td><span class="badge badge-active">Active</span></td>
+        </tr>
+        <tr>
+          <td style="padding-left:16px;"><span class="deal-name">Klauvi</span></td>
+          <td><span class="badge badge-sector">Software</span></td>
+          <td><span class="badge badge-received">Received</span></td>
+          <td>Pre-Seed</td>
+          <td><span class="badge badge-prop">Prop.</span></td>
+          <td><span class="badge badge-active">Active</span></td>
+        </tr>
+        <tr>
+          <td style="padding-left:16px;"><span class="deal-name">WhaleShark</span></td>
+          <td><span class="badge badge-sector">Wellness</span></td>
+          <td><span class="badge badge-received">Received</span></td>
+          <td>Seed · USD 5M</td>
+          <td><span class="badge badge-prop">Prop.</span></td>
+          <td><span class="badge badge-active">Active</span></td>
+        </tr>
+        <tr>
+          <td style="padding-left:16px;"><span class="deal-name">SuaMEI</span></td>
+          <td><span class="badge badge-sector">Financial Services</span></td>
+          <td><span class="badge badge-received">Received</span></td>
+          <td>—</td>
+          <td><span class="badge badge-prop">Prop.</span></td>
+          <td><span class="badge badge-active">Active</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="report-divider">
+
+<!-- ─── SECTION 3: NOTABLE DEVELOPMENTS ────────────────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-label">Notable Developments</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="highlight-grid">
+    <div class="highlight-card">
+      <div class="highlight-tag" style="color:var(--green);">🟢 Advanced Stage</div>
+      <div class="highlight-company">Caveo</div>
+      <div class="highlight-desc">Deal team recommending USD 3M investment via Fund IV. Founders propose USD 50M val. cap primary + USD 30M secondary. IC memo circulated.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-tag" style="color:var(--accent);">🔵 New Inbound</div>
+      <div class="highlight-company">Neofin</div>
+      <div class="highlight-desc">Agentic AR platform for B2B SMEs. ARR USD 1.56M (Apr/26), growing 299% YoY. P&L and Info Pack received. First analysis underway.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-tag" style="color:var(--accent);">🔵 New Inbound</div>
+      <div class="highlight-company">Cashea</div>
+      <div class="highlight-desc">BNPL superapp from Venezuela. USD 7.8B GMV ARR, 2.7M MABs. Equity + debt structure TBD. Initial evaluation in progress.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-tag" style="color:var(--amber);">🟡 DataRoom Open</div>
+      <div class="highlight-company">WeHandle</div>
+      <div class="highlight-desc">Series A USD 10M. DataRoom open for team. IBH (portfolio) already a client — potential portfolio synergy. Term sheets expected within days.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-tag" style="color:var(--amber);">🟡 Follow-Up</div>
+      <div class="highlight-company">Principia</div>
+      <div class="highlight-desc">Pre-IC discussion scheduled. USD 30M Series B. 1,700 schools, USD 500M+ in monthly fees on platform. Via Valor Capital.</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-tag" style="color:var(--red);">🔴 Dropped</div>
+      <div class="highlight-company">Syn Saúde / Birdie / Exa</div>
+      <div class="highlight-desc">Syn Saúde: team without health background, geographic concentration. Birdie: round too large for mandate. Exa: crypto out of scope.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ───────────────────────────────────────────── -->
+<footer class="report-footer">
+  <div class="footer-note">Source: Pátria HG Deal Sourcing — Notion · Generated May 26, 2026 · Confidential</div>
+  <div class="page-marker">Pátria High Growth · Fund IV</div>
+</footer>
+
+</body>
+</html>
